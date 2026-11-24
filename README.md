@@ -141,7 +141,7 @@ A full-stack hotel operations application covering reservations, room availabili
 
 ## Connect With Me
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-www.sohampanchal.dev-111827?style=for-the-badge&logoColor=white)](https://www.sohampanchal.dev/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-sohampanchal.dev-111827?style=for-the-badge&logoColor=white)](https://sohampanchal.dev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Soham_Panchal-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/soham-panchal/)
 [![Email](https://img.shields.io/badge/Email-work.panchalsoham%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:work.panchalsoham@gmail.com)
 
