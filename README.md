@@ -117,27 +117,6 @@ A native Android application that combines traffic-aware routing, geospatial ana
 
 ---
 
-## [Hotel Management Platform](https://github.com/SohamxP/hotel-management-app)
-
-### Production-Style Full-Stack Hotel Operations Platform
-
-A full-stack hotel operations application covering reservations, room availability, guest management, services, billing, payments, reporting, role-based administration, operational analytics, and AI-assisted management tools.
-
-* Built a **React Native/Expo frontend** backed by an Express/TypeScript REST API and **PostgreSQL + Prisma**
-* Implemented **JWT authentication, bcrypt password hashing, persistent mobile sessions, and Manager/Front Desk role-based access control**
-* Designed correct date-based room availability and reservation-overlap prevention with **transaction-safe reservation creation**
-* Migrated the application's data layer from SQLite to a production-style **PostgreSQL architecture using Prisma ORM and migrations**
-* Integrated **Stripe Checkout** with signature-verified webhooks and synchronized successful payments back into PostgreSQL
-* Added management tools for operational insights, revenue opportunities, quality analysis, guest recovery, and optional OpenAI-powered recommendations
-* Built automated backend integration tests using **Vitest + Supertest**, containerized development with **Docker**, and CI validation through **GitHub Actions**
-* Deployed the backend on **Render** with production data hosted in **Supabase PostgreSQL**
-
-**Tech:** React Native • Expo • TypeScript • Node.js • Express • PostgreSQL • Prisma • Stripe • OpenAI • Docker • GitHub Actions • Render • Supabase
-
-[![Backend API](https://img.shields.io/badge/Production_API-Render-46E3B7?style=for-the-badge\&logo=render\&logoColor=black)](https://hotel-management-app-se81.onrender.com)
-[![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)](https://github.com/SohamxP/hotel-management-app)
-
----
 
 ## Connect With Me
 
