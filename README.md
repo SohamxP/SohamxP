@@ -1,126 +1,58 @@
-# Hi, I'm Soham Panchal 👋
+# Soham Panchal
 
-### Software Developer building full-stack systems across web, mobile, backend engineering, machine learning, and applied AI.
+[Portfolio](https://sohampanchal.dev) · [LinkedIn](https://linkedin.com/in/soham-panchal/) · [work.panchalsoham@gmail.com](mailto:work.panchalsoham@gmail.com)
 
-I’m a Computer Science student at the **University of Texas at Arlington** pursuing a minor in Mathematics. I like building software end to end, designing interfaces, APIs, authentication, data models, backend services, AI pipelines, and deployment infrastructure rather than stopping at a single layer.
+I build backend systems and AI infrastructure in Java and Python. I like tracking down bottlenecks and checking that faster code still gives the same answers. Lately I’ve been exploring inference scheduling, and I’d like to learn more about distributed systems.
 
-- 🔭 **Ex Software Developer Intern at E-Sutra Technologies**
-- 🧠 Interested in **software engineering, backend systems, full-stack development, mobile applications, and applied AI/ML**
-- 🛠️ Comfortable moving across **frontend, backend, API, authentication, and database layers**
-- 🎓 Pursuing an Honors B.S. in Computer Science with a **minor in Mathematics**, expected **May 2028**
-- 📍 Based in Arlington, Texas
-- 💼 Open to software engineering internships and technical collaborations
+I study Computer Science at the University of Texas at Arlington and am pursuing a minor in Mathematics. I expect to graduate in May 2028 (GPA 3.75/4.00). I also tutor math at UTA and have been named Tutor of the Month twice.
 
-# 🛠️ Technologies
+## Featured projects
 
-### Languages
+### [LLM Inference Engine](https://github.com/SohamxP/llm-inference-engine)
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square\&logo=openjdk\&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square\&logo=typescript\&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square\&logo=javascript\&logoColor=black)
-![C++](https://img.shields.io/badge/C%2FC++-00599C?style=flat-square\&logo=cplusplus\&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4169E1?style=flat-square\&logo=postgresql\&logoColor=white)
+[Live demo](https://inference.sohampanchal.dev) · [Case study](https://sohampanchal.dev/work/llm-inference-engine) · [Benchmark methodology](https://github.com/SohamxP/llm-inference-engine#reproduce-measurements)
 
-### Frontend & Mobile
+I wrote an autoregressive decoder in PyTorch using pretrained DistilGPT2 weights. The scheduler manages each request’s KV cache and fills open batch slots between tokens. A bounded queue provides backpressure, and the server cancels generation when a client disconnects. The public demo streams tokens from a Docker container on Google Cloud Run.
 
-![React](https://img.shields.io/badge/React-20232A?style=flat-square\&logo=react\&logoColor=61DAFB)
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square\&logo=react\&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square\&logo=nextdotjs\&logoColor=white)
-![Expo](https://img.shields.io/badge/Expo-000020?style=flat-square\&logo=expo\&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square\&logo=android\&logoColor=white)
+In my December 13, 2026 rerun on Apple M4 (MPS), KV caching cut median generation latency by **78%** for a 192-token prompt and 32 new tokens. Processing four prompts in a fixed batch delivered **2.9×** the median aggregate throughput of serial decoding.
 
-### Backend & APIs
+### [PlySense](https://github.com/SohamxP/chess-engine) · Chess improvement
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square\&logo=nodedotjs\&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=flat-square\&logo=express\&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square\&logo=fastapi\&logoColor=white)
-![REST](https://img.shields.io/badge/REST_APIs-005571?style=flat-square)
-![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square\&logo=jsonwebtokens\&logoColor=white)
+[Live demo](https://plysense.sohampanchal.dev) · [Case study](https://sohampanchal.dev/work/plysense)
 
+I built the Java opponent with iterative deepening, negamax, alpha-beta pruning, quiescence search and a history-aware transposition table. I validated move generation against canonical perft counts. Reusing move lists cut median search latency by **24–29%** across three depth-2 positions without changing moves or scores.
 
-### Databases & ORM
+Stockfish analyzes games separately in the browser. PlySense turns recurring mistakes into personalized practice.
 
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square\&logo=postgresql\&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square\&logo=prisma\&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square\&logo=supabase\&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square\&logo=mysql\&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square\&logo=sqlite\&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square\&logo=firebase\&logoColor=black)
+### [CampusAI](https://github.com/SohamxP/campus-ai) · Study tools for course materials
 
----
+[Live demo](https://campusai.sohampanchal.dev) · [Case study](https://sohampanchal.dev/work/campusai)
 
-# 🚀 Featured Projects
+Students can ask questions about uploaded PDFs and cancel answers as they stream. I built an asynchronous ingestion pipeline and combined keyword and semantic search in PostgreSQL with pgvector. Reciprocal rank fusion merges the rankings before a cross-encoder reranks the shortlist.
 
-## [PlySense](https://github.com/SohamxP/chess-engine)
+Halving the shortlist from 20 to 10 cut warm median retrieval latency by **43%** while preserving **100% Recall@5** on 24 labeled queries over 48 synthetic chunks. SQL aggregation also reduced dashboard requests from **11 to 1** for five courses.
 
-### PlySense v1.0 · Custom Java Chess Engine · Verified Mistake Detection · Adaptive Training
+### [Hotel Management Platform](https://github.com/SohamxP/hotel-management-app) · [Case study](https://sohampanchal.dev/work/hotel-management-platform)
 
-**PlySense** is a local-first chess improvement platform that lets players import their games, review decisions with Stockfish, and revisit mistakes through spaced-repetition training. A **custom Java chess engine** powers gameplay; Stockfish runs separately in the browser for analysis.
+To prevent conflicting bookings, I check for overlapping stays inside a serializable PostgreSQL transaction. Backend integration tests cover authentication, role-based permissions, booking conflicts and rollbacks. I verified Stripe Checkout and payment webhooks end to end in test mode.
 
-* Implemented legal move generation and game rules in Java, including **castling, en passant, promotion, checkmate, stalemate, repetition, and move-count draws**
-* Built the computer opponent with **iterative deepening, negamax, alpha-beta pruning, quiescence search, and a history-aware transposition table**
-* Verified the Java move generator against **canonical perft node counts**; optimized the Java search by reusing legal-move enumerations, achieving **24–29% lower median latency in seven-run depth-2 CI A/B benchmarks** across three fixed positions, with identical moves and scores
-* Exposed gameplay through a **Spring Boot REST API** and built a responsive **React + TypeScript** chessboard with SAN notation, animations, move replay, and captured material
-* Added **PGN import** with a 2,000-game **IndexedDB library**, non-destructive migration from existing browser data, portable JSON backups, and a standalone Game Review page
-* Integrated **Stockfish 19 Lite** for full-game analysis, targeted depth-16 verification of suspicious moves, and resumable browser-local evaluation caching
-* Built **Personal Mistake Patterns**, a cross-game report identifying legally provable missed mates, free captures, and exposed major pieces, with analysis coverage and direct evidence links
-* Extended **Decision Lab** with evidence-backed exercise tags, deterministic **adaptive scheduling**, and a browser-local **training dashboard**; validated the full **PGN import → pattern detection → game review → personalized training** flow with **Playwright**, including corrupted-archive recovery
+### [RideWise](https://github.com/SohamxP/RideWise) · [Case study](https://sohampanchal.dev/work/ridewise)
 
-**Tech:** Java 25 • Spring Boot • React 19 • TypeScript • Vite • Stockfish.js • chess.js • IndexedDB • Playwright • Docker • GitHub Actions
+I built a Java Android app that compares pickup points and departure times using traffic-aware routes and NYC taxi zones. The FastAPI backend uses XGBoost models to estimate base fares from roughly 1.5 million historical NYC trips. RideWise doesn’t provide live Uber or Lyft prices.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_PlySense-000000?style=for-the-badge&logo=render&logoColor=white)](https://openfile-chess.onrender.com/)
-[![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/SohamxP/chess-engine)
+## Experience
 
-[System architecture](https://github.com/SohamxP/chess-engine/blob/main/docs/architecture/README.md) · [v1.0 release notes](https://github.com/SohamxP/chess-engine/blob/main/docs/release/v1.0.md) · [Demo walkthrough](https://github.com/SohamxP/chess-engine/blob/main/docs/demo/README.md)
+**Software Developer Intern · E-Sutra Technologies** · June–August 2026
 
----
+I built REST APIs and tuned PostgreSQL queries. Asynchronous processing and more efficient data access reduced p99 latency by **63%** and increased throughput to **3.2×** its previous level. For inventory updates, I used row locks, atomic transactions and idempotency. I automated failure recovery tests and observed **zero duplicate transactions** across 3,000+ simulated operations.
 
-## [CampusAI](https://github.com/SohamxP/campus-ai)
+## Tools I use
 
-### AI-Powered Academic Productivity Platform
-
-A full-stack academic platform that transforms uploaded course material into an interactive study system through document-grounded question answering, flashcards, quizzes, and mastery tracking.
-
-* Built a **Next.js + TypeScript web application** supported by separate Node.js/Express and Python/FastAPI services
-* Developed a complete **Retrieval-Augmented Generation pipeline** with PDF extraction, page-aware chunking, semantic embeddings, hybrid retrieval, and Cross-Encoder reranking
-* Stored vector embeddings using **PostgreSQL + pgvector** and generated grounded answers using retrieved course context
-* Reused indexed material across **document Q&A, flashcard generation, quiz generation, evaluation, and topic mastery tracking**
-* Added automated tests covering PDF processing, embeddings, retrieval, database operations, and generation services
-
-**Tech:** Next.js • React • TypeScript • Node.js • Express • Python • FastAPI • PostgreSQL • Supabase • pgvector • Sentence Transformers • OpenAI • Ollama
-
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_CampusAI-000000?style=for-the-badge\&logo=vercel\&logoColor=white)](https://campus-ai-peach.vercel.app)
-[![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)](https://github.com/SohamxP/campus-ai)
-
----
-
-## [RideWise](https://github.com/SohamxP/ridewise)
-
-### ML-Powered Ride Decision Platform
-
-A native Android application that combines traffic-aware routing, geospatial analysis, and provider-specific machine-learning models to help users compare historical ride estimates and evaluate whether to **ride now, wait, or walk to an alternate pickup point**.
-
-* Trained separate **XGBoost regression models for Uber and Lyft** on approximately **1.5 million NYC TLC HVFHV trip records**
-* Achieved **0.835 R² for Uber** and **0.894 R² for Lyft**, with median absolute errors of approximately **$2.54 and $1.77**
-* Built a **FastAPI backend deployed on Google Cloud Run** for routing, taxi-zone resolution, model inference, prediction ranges, and ride-decision workflows
-* Integrated **Google Routes** for traffic-aware driving and walking routes and **Google Places** for location search
-* Developed **Wait & Save**, evaluating predictions at +30, +60, and +90 minutes before recommending whether waiting is worthwhile
-* Developed **Walk Nearby**, evaluating alternate pickup locations through real walking routes, traffic-aware driving routes, geospatial zone resolution, and fare prediction
-* Added **Firebase Authentication, Cloud Firestore trip history, provider deep links, and graceful non-NYC fallback**
-
-**Tech:** Java • Android SDK • Python • FastAPI • XGBoost • scikit-learn • GeoPandas • Firebase • Google Routes • Google Places • Docker • Google Cloud Run
-
-[![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)](https://github.com/SohamxP/ridewise)
-
-> RideWise uses historical NYC TLC data and does not represent its predictions as live Uber or Lyft prices.
-
----
-
-
-## Connect With Me
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-sohampanchal.dev-111827?style=for-the-badge&logoColor=white)](https://sohampanchal.dev/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Soham_Panchal-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/soham-panchal/)
-[![Email](https://img.shields.io/badge/Email-work.panchalsoham%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:work.panchalsoham@gmail.com)
-
+| Area | Technologies |
+| --- | --- |
+| Languages | Java, Python, SQL, TypeScript, JavaScript |
+| Backend & systems | Spring Boot, FastAPI, Node.js, Express.js, REST APIs, concurrency, caching |
+| AI & ML | PyTorch, Hugging Face Transformers, XGBoost, information retrieval, RAG |
+| Databases | PostgreSQL, pgvector, Prisma, Supabase |
+| Infrastructure & testing | Docker, Google Cloud Run, GitHub Actions, Git, pytest, JUnit |
+| Frontend | React, Next.js, Vue.js, React Native |
