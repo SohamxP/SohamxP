@@ -1,105 +1,49 @@
 # Soham Panchal
 
-[Portfolio](https://sohampanchal.dev) · [LinkedIn](https://linkedin.com/in/soham-panchal/) · [Résumé](https://sohampanchal.dev/resume.pdf) · [work.panchalsoham@gmail.com](mailto:work.panchalsoham@gmail.com)
+I build backend systems and AI infrastructure in Java and Python. I’m interested in what happens when requests compete for the same resource, from GPU memory during inference to inventory in a database transaction.
 
-I build backend systems and AI infrastructure in Java and Python. I like figuring out where systems slow down, why they slow down and whether making them faster changes the results. Lately, I’ve been spending a lot of time on inference scheduling, memory management and performance profiling. I’d also like to explore distributed systems further.
-
-I study Computer Science at the University of Texas at Arlington with a minor in Mathematics. I expect to graduate in May 2028 (GPA 3.8/4.0). I’m on the Highest Honors Track and made the President’s List in Fall 2026. I also tutor math at UTA and have been named Tutor of the Month twice.
+[Portfolio](https://sohampanchal.dev) · [Résumé](https://sohampanchal.dev/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/soham-panchal/) · [work.panchalsoham@gmail.com](mailto:work.panchalsoham@gmail.com)
 
 ## Featured projects
 
 ### [LLM Inference Engine](https://github.com/SohamxP/llm-inference-engine)
 
-[Live demo](https://inference.sohampanchal.dev) · [Case study](https://sohampanchal.dev/work/llm-inference-engine) · [Benchmarks](https://github.com/SohamxP/llm-inference-engine#reproduce-measurements) · [Article](https://sohampanchal.dev/writing/building-an-llm-inference-engine)
+On two local Apple M4 CPU replicas under deliberately uneven load, routing to the least-loaded replica cut **p95 time to first token from 158 to 43 ms** versus round robin (median of two trials). [Routing trials](https://github.com/SohamxP/llm-inference-engine/blob/4e40f876f7c557ca696c5ff49845bf6eef2ef7b2/benchmarks/routing-m4-cpu.json)
 
-I built an inference server for DistilGPT2, an 82M-parameter language model, using PyTorch and FastAPI. Hugging Face Transformers provides the pretrained model and tokenizer. I wrote the autoregressive decoding loop, continuous batching scheduler, KV cache management and streaming logic.
+I wrote a PyTorch Transformer decoding loop and scheduler around pretrained weights. Continuous batching, chunked prefill and paged KV caching let requests share compute and memory. Grouped-query attention avoids expanding KV heads during single-token decode. Each replica bounds admission. The router can fail over before the first token is streamed. Prometheus metrics and traces show which requests meet their latency targets.
 
-One question I found particularly interesting was how long a fifth request should have to wait if three of the four requests ahead of it were already done.
+[Live playground](https://inference.sohampanchal.dev) · [Case study](https://sohampanchal.dev/work/llm-inference-engine)
 
-In my December 13, 2026 benchmarks on an Apple M4 using MPS:
+### [PlySense](https://github.com/SohamxP/chess-engine)
 
-- KV caching reduced median generation latency by **78%**, from 703 to 152 ms, for a 192-token prompt and 32 generated tokens.
-- Continuous batching reduced median request completion latency by **67%**, from 350 to 116 ms, across a mixed-length workload.
-- Fixed batching increased aggregate throughput by **2.9×**, from 210 to 616 tokens/s.
-- A memory-bounded LRU prefix cache reduced warm-prefix time to first token by **84%** for a shared 768-token prefix.
+My Java bitboard engine searched **38.5× faster** than baseline `c8ee578` by median depth-4 time across 32 positions on Apple M4. Its legal moves matched python-chess on **all 1,310 sampled positions**. [Benchmark forks and move checks](https://github.com/SohamxP/chess-engine/tree/e35e158d00ab209519dd63a31e67f4efdf61fdf3/docs/benchmarks/milestone-m10)
 
-I also implemented bounded request admission, backpressure, disconnect cancellation, rate limiting and Prometheus metrics.
+Alpha-beta pruning and move ordering reduce the search tree. Java Flight Recorder helped me remove scratch allocations from the hot loop. Lazy SMP workers share a transposition table with striped locks so readers can discard inconsistent entries. The Spring Boot API bounds the search queue and sheds overload so it can recover as demand falls.
 
-The public demo runs in a Docker container on Google Cloud Run with 2 vCPUs and 2 GiB of memory. Across ten warm requests with six input tokens and 16 generated tokens, median time to first token was **97 ms**, with an overall throughput of **27 tokens/s**.
+[Play](https://plysense.sohampanchal.dev) · [Search lab](https://plysense.sohampanchal.dev/lab/search) · [Case study](https://sohampanchal.dev/work/plysense)
 
-### [PlySense](https://github.com/SohamxP/chess-engine) · Chess improvement platform
+### [CampusAI](https://github.com/SohamxP/campus-ai)
 
-[Live demo](https://plysense.sohampanchal.dev) · [Case study](https://sohampanchal.dev/work/plysense) · [Performance report](https://github.com/SohamxP/chess-engine/blob/main/docs/performance/phase05/FINAL_REPORT.md)
+Combining BM25 and dense retrieval with weighted reciprocal rank fusion scored **0.7080 nDCG@10** on 300 held-out, independently labeled SciFact queries. Reranking ten candidates lowered that score to **0.6843**. [Ranking results](https://github.com/SohamxP/campus-ai/blob/c53a3e9ff39e3c792607b488106ff6ab09626c72/benchmarks/eval_m3/retrieval_optimization_report.json)
 
-I’ve played enough chess to know how easy it is to understand a mistake once someone shows you the right move. Finding that move yourself a week later is a different story. That’s what I wanted PlySense to help with.
+For course-document search, I compared HNSW and IVFFlat indexes in pgvector against exact nearest neighbors. In a local PostgreSQL setup, I tested worker crash recovery with synthetic ingestion jobs, atomic document replacement, and tenant isolation across pooled connections. Durable queues and row-level security require backend migrations. Per-user admission limits protect retrieval under load.
 
-I built a Java chess engine with iterative deepening, negamax, alpha-beta pruning, quiescence search and history-aware transposition tables. I verified legal move generation against canonical perft counts.
+[Live app](https://campusai.sohampanchal.dev) · [Vector search lab](https://campusai.sohampanchal.dev/engineering-lab/vectors) · [Case study](https://sohampanchal.dev/work/campusai)
 
-Using Java Flight Recorder, I traced a significant amount of allocation to board copies during search. Reusing a scratch board, making and undoing moves, and improving move ordering resulted in:
+## Other projects
 
-- **5.41×** geometric mean search speedup.
-- **90.4%** fewer bytes allocated during search.
-- Identical moves and evaluation scores across **102/102 benchmark cases** against the corrected baseline.
+- [RideWise](https://github.com/SohamxP/RideWise) compares pickup locations and departure times using NYC taxi zones, routing data and XGBoost fare estimates trained on historical trips.
+- [Hotel Management Platform](https://github.com/SohamxP/hotel-management-app) checks overlapping stays inside a serializable PostgreSQL transaction and handles signed Stripe webhooks in test mode.
+- [CounterSign](https://github.com/SohamxP/countersign) uses agents to draft sponsorship counteroffers and follow-ups for manager approval. The hosted demo uses scripted conversations.
 
-I also wrote a Node.js load test for five Spring Boot endpoints. With 16 concurrent local clients, throughput increased from **4,448 to 11,782 requests/s**, while p99 latency fell by **79%**, from 39.7 to 8.2 ms.
+## Background
 
-Stockfish runs separately in a browser Web Worker and caches evaluations in IndexedDB. PlySense uses recurring mistakes across games to generate personalized practice positions.
+**Software Developer Intern, E-Sutra Technologies** · June–August 2026. I built search, order and inventory APIs with Node.js and PostgreSQL. I used query plans to tune catalog lookups and row locks and idempotent writes to handle competing inventory updates.
 
-### [CampusAI](https://github.com/SohamxP/campus-ai) · AI academic productivity platform
-
-[Live demo](https://campusai.sohampanchal.dev) · [Case study](https://sohampanchal.dev/work/campusai) · [Evaluation](https://github.com/SohamxP/campus-ai/blob/main/docs/release-verification.md)
-
-I wanted to be able to ask questions about my course material, see where an answer came from and turn it into something I could practice later.
-
-I built an asynchronous document ingestion pipeline and combined keyword and semantic search using PostgreSQL and pgvector. Reciprocal rank fusion merges the rankings before a cross-encoder reranks the most promising passages.
-
-Halving the reranking candidates from 20 to 10 reduced warm median retrieval latency by **43%**, from 99.2 to 56.4 ms, while preserving **100% Recall@5** across 24 labeled queries over 48 synthetic chunks.
-
-I also implemented cancellable SSE streaming, bounded concurrency and rate limiting. Across 270 simulated requests, 51 succeeded and 219 received controlled HTTP 429 responses, with no unexpected statuses.
-
-Moving dashboard aggregation into SQL reduced API requests from **11 to 1** for five courses. A reference CI run passed **86 backend tests**.
-
-### [Hotel Management Platform](https://github.com/SohamxP/hotel-management-app)
-
-[Case study](https://sohampanchal.dev/work/hotel-management-platform)
-
-I built a hotel reservation platform to explore how backend systems handle competing requests for the same resource.
-
-To prevent conflicting bookings, I check for overlapping stays inside a serializable PostgreSQL transaction. Integration tests cover authentication, role-based permissions, booking conflicts and transaction rollbacks. I also verified Stripe Checkout and payment webhooks end to end in test mode.
-
-### [RideWise](https://github.com/SohamxP/RideWise)
-
-[Case study](https://sohampanchal.dev/work/ridewise)
-
-I built a Java Android app that compares pickup points and departure times using traffic-aware routes and NYC taxi zones.
-
-The FastAPI backend uses XGBoost models trained on roughly **1.5 million historical NYC trips**. Using a chronological train-test split, the models achieved R² scores of **0.835 for Uber** and **0.894 for Lyft** on approximately 299,000 held-out records.
-
-The predictions are historical base fare estimates. RideWise doesn’t provide live Uber or Lyft quotes.
-
-## Experience
-
-### Software Developer Intern — Backend & Platform Engineering
-**E-Sutra Technologies** · Mumbai, India · June–August 2026
-
-I worked on backend services for search, inventory and order management using Node.js, Express.js and PostgreSQL.
-
-- Built 10 REST API endpoints and reduced p99 latency by **63%** while increasing throughput by **3.2×** through asynchronous processing and more efficient data access.
-- Used PostgreSQL execution plans, schema normalization and indexing to reduce catalog query latency by **45%** and redundant queries by **50%**.
-- Implemented row-level locking, atomic transactions and idempotency for concurrent inventory updates, observing **zero duplicate transactions** across 3,000+ simulated operations.
-- Validated recovery across 12 failure scenarios using bounded retries, exponential backoff and transaction rollbacks.
-- Added 40 automated unit and integration tests, increasing module-level test coverage from **70% to 80%**.
+**University of Texas at Arlington** · B.S. in Computer Science, Mathematics minor, expected May 2028. GPA 3.8/4.0, Highest Honors Track, President’s List (Fall 2026). I tutor mathematics at UTA and was named Tutor of the Month twice.
 
 ## Tools I use
 
-| Area | Technologies |
-| --- | --- |
-| Primary languages | Java, Python |
-| Additional languages | SQL, TypeScript, JavaScript |
-| Backend | Spring Boot, FastAPI, Node.js, Express.js, REST APIs |
-| Systems & performance | Concurrency, caching, scheduling, Java Flight Recorder, Prometheus |
-| AI & ML | PyTorch, Hugging Face Transformers, XGBoost, RAG, semantic search |
-| Databases | PostgreSQL, pgvector, Prisma, Supabase |
-| Infrastructure | Docker, Google Cloud Run, GitHub Actions, Git |
-| Testing | pytest, JUnit, Playwright |
-| Frontend | React, Next.js, Vue.js, React Native |
+- **Languages:** Java and Python for most projects, plus SQL and TypeScript.
+- **Services and storage:** FastAPI, Spring Boot, Node.js, PostgreSQL and pgvector.
+- **Models and measurement:** PyTorch, Hugging Face Transformers, XGBoost, Java Flight Recorder and Prometheus.
